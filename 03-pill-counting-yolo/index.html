@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pill Medicine Counting — Deteksi Foto Asli</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="badge">Contoh 3 • Augmentasi Manusia &amp; Right-Sized AI</span>
+      <h1>Pill Medicine Counting (Computer Vision)</h1>
+      <p class="subtitle">Menghitung butir obat langsung dari foto asli secara instan untuk mencegah human error di apotek.</p>
+    </div>
+    <div class="concept-pill">
+      <strong>Human-in-the-Loop:</strong> AI mendeteksi &amp; menghitung tablet &rarr; Apoteker verifikasi akhir sebelum serah terima
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <div class="toolbar">
+        <label class="btn-upload">
+          Upload Foto Obat
+          <input id="fileInput" type="file" accept="image/*" hidden />
+        </label>
+        <button id="btnCamera" class="btn-upload">Buka Kamera</button>
+        <button id="btnSnap" class="btn-primary" hidden>Jepret &amp; Hitung</button>
+        <button id="btnCancelCam" class="btn-upload" hidden>Batal</button>
+        <label class="sens-wrap">
+          Confidence / Sensitivitas: <strong id="sensVal">35</strong>
+          <input id="sensSlider" type="range" min="15" max="75" value="35" />
+        </label>
+      </div>
+
+      <div class="roboflow-bar">
+        <input id="rfKeyInput" type="password" placeholder="Roboflow API Key (gratis di app.roboflow.com) — kosongkan untuk CV lokal" />
+        <input id="rfModelInput" type="text" value="pill-scanner/1" title="Model ID/Version Roboflow" />
+      </div>
+
+      <div id="dropZone" class="canvas-wrap">
+        <video id="camVideo" autoplay playsinline muted hidden></video>
+        <canvas id="pillCanvas" width="640" height="400"></canvas>
+      </div>
+      <p class="hint">
+        Tips Verifikasi Apoteker: Klik kotak hijau untuk menghapus deteksi keliru, atau klik area kosong pada obat untuk menambah hitungan manual.
+      </p>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card">
+        <h2>Hasil Deteksi &amp; Verifikasi</h2>
+        <div class="stats">
+          <div class="stat">
+            <span>Hitungan AI</span>
+            <strong id="aiCount">0</strong>
+          </div>
+          <div class="stat">
+            <span>Koreksi Apoteker</span>
+            <strong id="manualCount">0</strong>
+          </div>
+        </div>
+        <div class="stat total">
+          <span>Total Akhir Terverifikasi</span>
+          <strong id="finalCount">0</strong>
+        </div>
+        <div class="meta-line">Waktu Proses: <strong id="latencyText">-</strong></div>
+      </div>
+
+      <div class="card info-card">
+        <h3>Konsep AI Sebagai Asisten</h3>
+        <ul>
+          <li><strong>Cepat &amp; Ringan:</strong> Pemrosesan gambar lokal (&lt; 1 detik) tanpa perlu LLM berat.</li>
+          <li><strong>Anti Lelah:</strong> AI menjadi mata kedua yang konsisten, apoteker tetap memegang keputusan akhir.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js?v=11"></script>
+</body>
+</html>

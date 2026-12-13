@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu &amp; Agenda Asisten — MCP + AI Gratis</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="badge">Contoh 2 • Peka Konteks &amp; Realitas (MCP + AI Gratis)</span>
+      <h1>Rekomendasi Menu Restoran (MCP + AI)</h1>
+      <p class="subtitle">AI gratis (tanpa API key) mengambil menu dari database lokal (localStorage) lewat MCP lalu menimbang budget &amp; agenda.</p>
+    </div>
+    <div class="concept-pill">
+      <strong>Human-in-the-Loop:</strong> AI menyaring menu sesuai konteks &rarr; Manusia memilih hidangan sesuai selera
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>1. Batasan &amp; Konteks Pengguna</h2>
+      <div class="form-group">
+        <label for="budgetInput">Budget Maksimal Total: <strong id="budgetLabel">Rp 500.000</strong></label>
+        <input id="budgetInput" type="range" min="20000" max="2000000" step="10000" value="500000" />
+      </div>
+
+      <div class="form-group">
+        <label for="agendaInput">Ceritakan Agenda &amp; Kebutuhan Anda</label>
+        <textarea id="agendaInput" rows="3" placeholder="Contoh: Rapat besar 10 orang, butuh paket makanan + minuman yang tidak pedas dan praktis dimakan..."></textarea>
+      </div>
+
+      <button id="btnRun" class="btn-primary">Jalankan Asisten (MCP &rarr; AI Gratis)</button>
+
+      <div class="pipeline">
+        <h3>2. Jembatan Data (MCP Tool Call)</h3>
+        <pre id="mcpLog" class="code-box">Klik "Jalankan Asisten" untuk melihat pemanggilan MCP...</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>3. Penalaran AI &amp; Saran Realistis</h2>
+      <div id="reasoningBox" class="reasoning">
+        Asisten siap menghubungkan batasan budget &amp; agenda Anda ke daftar menu di localStorage.
+      </div>
+      <div id="menuResults" class="menu-list"></div>
+      <div id="chosenBanner" class="chosen-banner" hidden></div>
+    </section>
+  </main>
+
+  <section class="card crud-section">
+    <div class="crud-header">
+      <div>
+        <h2>4. Kelola Daftar Menu Restoran (CRUD localStorage)</h2>
+        <p class="subtitle">Data di bawah ini menjadi sumber fakta yang dibaca oleh MCP Tool.</p>
+      </div>
+      <button id="btnResetMenu" class="btn-secondary">Reset Menu Default</button>
+    </div>
+
+    <form id="menuForm" class="crud-form">
+      <input type="hidden" id="editId" />
+      <input id="mName" type="text" placeholder="Nama menu" required />
+      <select id="mCategory">
+        <option value="makanan">Makanan</option>
+        <option value="minuman">Minuman</option>
+      </select>
+      <input id="mPrice" type="number" min="1000" step="500" placeholder="Harga (Rp)" required />
+      <input id="mPrep" type="number" min="1" max="120" placeholder="Waktu saji (mnt)" required />
+      <select id="mTag">
+        <option value="rapat">Cocok: Rapat</option>
+        <option value="nongkrong">Cocok: Nongkrong</option>
+        <option value="cepat">Cocok: Cepat</option>
+        <option value="rapat,cepat">Cocok: Rapat &amp; Cepat</option>
+        <option value="nongkrong,rapat">Cocok: Nongkrong &amp; Rapat</option>
+      </select>
+      <input id="mNote" type="text" placeholder="Catatan singkat" required />
+      <button type="submit" id="btnSaveMenu" class="btn-primary">Tambah Menu</button>
+      <button type="button" id="btnCancelEdit" class="btn-secondary" hidden>Batal</button>
+    </form>
+
+    <div id="crudList" class="crud-list"></div>
+  </section>
+
+  <script src="app.js?v=5"></script>
+</body>
+</html>

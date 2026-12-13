@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR Dokumen Sensitif — Cactus Needle (Privacy by Design)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="badge">Contoh 4 • Privacy by Design (Local/Edge)</span>
+      <h1>OCR KTP Sensitif (OCR + Cactus Needle)</h1>
+      <p class="subtitle">Ekstraksi field KTP secara lokal di browser tanpa mengirim dokumen ke cloud.</p>
+    </div>
+    <div class="privacy-pill">
+      <strong>Status Privasi:</strong> 100% Lokal di Browser
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <div class="toolbar">
+        <label class="btn-upload">
+          Upload Foto Dokumen
+          <input id="fileInput" type="file" accept="image/*" hidden />
+        </label>
+        <button id="btnCamera" class="btn-upload">Buka Kamera</button>
+        <button id="btnSnap" class="btn-primary" hidden>Jepret &amp; Ekstrak</button>
+        <button id="btnCancelCam" class="btn-upload" hidden>Batal</button>
+      </div>
+
+      <div class="canvas-wrap">
+        <video id="camVideo" autoplay playsinline muted hidden></video>
+        <canvas id="docCanvas" width="600" height="360"></canvas>
+      </div>
+
+      <div id="rawOcrBox" class="raw-box">
+        Upload atau ambil foto dokumen untuk menjalankan OCR lokal (Tesseract.js) secara terisolasi di perangkat.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="header-row">
+        <h2>Verifikasi Field (Human-in-the-Loop)</h2>
+        <label class="mask-toggle">
+          <input id="maskPii" type="checkbox" />
+          <span>Sensor PII</span>
+        </label>
+      </div>
+
+      <form id="reviewForm" class="review-form">
+        <div class="field">
+          <label for="fNik">NIK</label>
+          <input id="fNik" type="text" placeholder="16 digit NIK..." />
+        </div>
+        <div class="field">
+          <label for="fName">Nama</label>
+          <input id="fName" type="text" placeholder="Nama lengkap..." />
+        </div>
+        <div class="field">
+          <label for="fTtl">Tempat / Tgl Lahir</label>
+          <input id="fTtl" type="text" placeholder="Kota, DD-MM-YYYY..." />
+        </div>
+        <div class="field">
+          <label for="fAddress">Alamat</label>
+          <input id="fAddress" type="text" placeholder="Alamat sesuai KTP..." />
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js?v=15"></script>
+</body>
+</html>

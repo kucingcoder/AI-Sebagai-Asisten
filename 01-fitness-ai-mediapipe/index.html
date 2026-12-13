@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fitness AI Asisten — MediaPipe Pose</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="badge">Contoh 1 • Right-Sized AI (Edge CV)</span>
+      <h1>Fitness AI Asisten (MediaPipe)</h1>
+      <p class="subtitle">Melacak titik pose tubuh &amp; menghitung sudut sendi secara real-time melalui webcam.</p>
+    </div>
+    <div class="concept-pill">
+      <strong>Human-in-the-Loop:</strong> AI memberi sinyal sudut sendi &rarr; Manusia menyesuaikan gerakan aman
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card stage-card">
+      <div class="toolbar">
+        <div class="btn-group">
+          <button id="btnReset" class="btn">Reset Hitungan</button>
+        </div>
+        <label class="sound-toggle">
+          <input id="soundToggle" type="checkbox" checked />
+          <span>Suara Hitungan</span>
+        </label>
+        <span class="exercise-tag">Latihan: Push Up (Sudut Siku)</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <video id="webcam" autoplay playsinline muted hidden></video>
+        <canvas id="poseCanvas" width="640" height="420"></canvas>
+        <div id="statusBadge" class="status-badge">Menghubungkan Webcam &amp; MediaPipe...</div>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <div class="card metric-card">
+        <h2>Analisis Persepsi</h2>
+        <div class="metrics">
+          <div class="metric">
+            <span>Sudut Sendi</span>
+            <strong id="angleValue">--°</strong>
+          </div>
+          <div class="metric">
+            <span>Hitungan Repetisi</span>
+            <strong id="repValue">0</strong>
+          </div>
+        </div>
+        <div id="feedbackBox" class="feedback warn">
+          Mengaktifkan kamera dan memuat model MediaPipe Pose...
+        </div>
+      </div>
+
+      <div class="card info-card">
+        <h3>Konsep AI Sebagai Asisten</h3>
+        <ul>
+          <li><strong>Augmentasi Manusia:</strong> AI menjadi "mata kedua" yang objektif memantau sudut sendi.</li>
+          <li><strong>Right-Sized AI:</strong> MediaPipe berjalan ringan di perangkat (milidetik, tanpa LLM berat).</li>
+          <li><strong>Human-in-the-Loop:</strong> Keputusan akhir &amp; penyesuaian beban tetap di tangan pengguna.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js?v=6"></script>
+</body>
+</html>
