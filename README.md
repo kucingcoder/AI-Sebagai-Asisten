@@ -34,16 +34,6 @@ Kumpulan 4 mini projek website statis (HTML/CSS/JS) sebagai contoh implementasi 
 
 ---
 
-## Cara Menjalankan Saat Mengajar
+## Cara Menjalankan
 
-Karena projek **No. 1, 3, dan 4** menggunakan akses **kamera/webcam** serta *worker* browser, jalankan melalui server lokal (bukan `file://`):
-
-```bash
-python3 -m http.server 8000
-```
-
-Lalu buka di browser:
-- `http://localhost:8000/01-fitness-ai-mediapipe/`
-- `http://localhost:8000/02-menu-recommendation-mcp-gemini/`
-- `http://localhost:8000/03-pill-counting-yolo/`
-- `http://localhost:8000/04-ocr-dokumen-sensitif-cactus-needle/`
+Tidak perlu instalasi atau server tambahan — cukup **klik 2 kali file `index.html`** di dalam masing-masing folder projek untuk membukanya langsung di browser.
